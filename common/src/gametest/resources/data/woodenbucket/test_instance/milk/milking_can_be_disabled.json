@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenbucket:milk/milking_can_be_disabled",
+  "environment": "woodenbucket:default",
+  "structure": "woodenbucket:platform",
+  "max_ticks": 100
+}
