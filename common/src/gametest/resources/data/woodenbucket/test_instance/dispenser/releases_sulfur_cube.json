@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:function",
-  "function": "woodenbucket:dispenser/releases_sulfur_cube",
-  "environment": "woodenbucket:default",
-  "structure": "woodenbucket:platform",
-  "max_ticks": 100
-}

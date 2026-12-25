@@ -4,10 +4,11 @@ import de.cech12.bucketlib.util.BucketLibUtil;
 import de.cech12.woodenbucket.gametest.BucketUtils;
 import de.cech12.woodenbucket.gametest.WoodenBucketGameTests;
 import de.cech12.woodenbucket.gametest.TestUtils;
-import net.minecraft.core.component.DataComponents;
+import de.cech12.woodenbucket.item.WoodenBucketItem;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
@@ -46,7 +47,7 @@ public final class FurnaceTests {
     /** The empty wooden bucket is burned like other large wooden items (one item is smelted). */
     public static void emptyBucketAsFuel(GameTestHelper helper) {
         ItemStack bucket = BucketUtils.empty();
-        TestUtils.assertEquals(helper, bucket.get(DataComponents.COOKING_FUEL), new ItemStack(Items.OAK_DOOR).get(DataComponents.COOKING_FUEL), "fuel of the empty bucket");
+        TestUtils.assertEquals(helper, ((WoodenBucketItem) bucket.getItem()).getBucketBurnTime(bucket, RecipeType.SMELTING, helper.getLevel().fuelValues()), 200, "burn time of the empty bucket");
         FurnaceBlockEntity furnace = furnace(helper, bucket);
         helper.succeedWhen(() -> {
             helper.assertBlockProperty(TestUtils.CENTER, AbstractFurnaceBlock.LIT, true);
