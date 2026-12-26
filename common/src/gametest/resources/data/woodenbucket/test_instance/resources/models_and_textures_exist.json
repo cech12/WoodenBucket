@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenbucket:resources/models_and_textures_exist",
+  "environment": "woodenbucket:default",
+  "structure": "woodenbucket:platform",
+  "max_ticks": 100
+}

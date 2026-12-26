@@ -21,7 +21,28 @@ dependencies {
     implementation("com.github.cech12.BucketLib:common:${bucketlib_version}")
 }
 
+sourceSets {
+    // game test logic shared by all loaders (see TESTING.md)
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+    }
+}
+neoForge.addModdingDependenciesTo(sourceSets.gametest)
+
 configurations {
+    commonGametestJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonGametestResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    // compiled game tests (against vanilla only), see multiloader-loader.gradle
+    commonGametestClasses {
+        canBeResolved = false
+        canBeConsumed = true
+    }
     commonJava {
         canBeResolved = false
         canBeConsumed = true
@@ -35,6 +56,13 @@ configurations {
 artifacts {
     commonJava sourceSets.main.java.sourceDirectories.singleFile
     commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    commonGametestJava sourceSets.gametest.java.sourceDirectories.singleFile
+    commonGametestResources sourceSets.gametest.resources.sourceDirectories.singleFile
+    sourceSets.gametest.output.classesDirs.each { dir ->
+        commonGametestClasses(dir) {
+            builtBy tasks.named('compileGametestJava')
+        }
+    }
 }
 
 
