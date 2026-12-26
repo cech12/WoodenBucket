@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenbucket:meta/platform_helper",
+  "environment": "woodenbucket:default",
+  "structure": "woodenbucket:platform",
+  "max_ticks": 100
+}
