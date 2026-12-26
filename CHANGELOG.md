@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
+## [Unreleased]
+### Changed
+- BucketLib 26.2-5.2.0.2 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
+
+### Fixed
+- empty wooden buckets could not be used as furnace fuel with BucketLib 26.2-5.2.0.2
+- config numbers that do not fit into an integer were cut off instead of limited to the maximum (Fabric/Quilt) #53
+
 ## [26.2-5.1.1.0] - 2026-08-18
 ### Added
 - language support for Russian (thanks to shaaaaash) #40
