@@ -8,7 +8,7 @@ import de.cech12.woodenbucket.init.ModTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -54,7 +54,7 @@ public final class TemperatureTests {
         assertEffect(helper, BucketUtils.withFluid(Fluids.LAVA), Effect.BURNING, "with the default config");
         // fire immune entities can hold it
         ItemStack lava = BucketUtils.withFluid(Fluids.LAVA);
-        var blaze = helper.spawnWithNoFreeWill(EntityTypes.BLAZE, TestUtils.CENTER);
+        var blaze = helper.spawnWithNoFreeWill(EntityType.BLAZE, TestUtils.CENTER);
         tick(helper, blaze, lava);
         helper.assertFalse(blaze.isOnFire(), "the blaze is on fire");
         TestUtils.assertEquals(helper, lava.getDamageValue(), 0, "damage of the bucket of a blaze");
@@ -65,7 +65,7 @@ public final class TemperatureTests {
     public static void powderSnowFreezesTheHolder(GameTestHelper helper) {
         ItemStack snow = BucketUtils.withBlock(Blocks.POWDER_SNOW);
         assertEffect(helper, snow, Effect.FREEZING, "with the default config");
-        var pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, TestUtils.CENTER);
+        var pig = helper.spawnWithNoFreeWill(EntityType.PIG, TestUtils.CENTER);
         pig.setTicksFrozen(pig.getTicksRequiredToFreeze());
         pig.tickCount = 40;
         float health = pig.getHealth();
@@ -76,7 +76,7 @@ public final class TemperatureTests {
     }
 
     public static void otherContentsDoNothing(GameTestHelper helper) {
-        for (ItemStack stack : java.util.List.of(BucketUtils.empty(), BucketUtils.withFluid(Fluids.WATER), BucketUtils.withMilk(), BucketUtils.withEntity(Fluids.WATER, EntityTypes.SALMON))) {
+        for (ItemStack stack : java.util.List.of(BucketUtils.empty(), BucketUtils.withFluid(Fluids.WATER), BucketUtils.withMilk(), BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON))) {
             assertEffect(helper, stack, Effect.NONE, "with the default config");
         }
         helper.succeed();

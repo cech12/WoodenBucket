@@ -11,7 +11,7 @@ import de.cech12.woodenbucket.init.ModTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
@@ -49,7 +49,7 @@ public final class ResourceTests {
 
     /** The name contains the content of the bucket. */
     public static void englishNames(GameTestHelper helper) {
-        ItemStack salmon = BucketUtils.withEntity(Fluids.WATER, EntityTypes.SALMON);
+        ItemStack salmon = BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON);
         TestUtils.assertEquals(helper, Resources.english(BucketUtils.empty().getItemName()), "Wooden Bucket", "name of the empty bucket");
         TestUtils.assertEquals(helper, Resources.english(salmon.getHoverName()), "Wooden Bucket of Salmon", "name of the salmon bucket");
         TestUtils.assertEquals(helper, Resources.key(BucketUtils.withFluid(Fluids.WATER).getHoverName()),
