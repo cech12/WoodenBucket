@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenbucket:dispenser/picks_up_water",
+  "environment": "woodenbucket:default",
+  "structure": "woodenbucket:platform",
+  "max_ticks": 100
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "woodenbucket:durability/default_durability",
+  "environment": "woodenbucket:default",
+  "structure": "woodenbucket:platform",
+  "max_ticks": 100
+}

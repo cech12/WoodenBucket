@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.entity.FuelValues;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,11 +31,11 @@ public class WoodenBucketItem extends UniversalBucketItem {
     }
 
     @Override
-    public int getBucketBurnTime(@NotNull ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
+    public int getBucketBurnTime(@NotNull ItemStack itemStack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
         if (BucketLibUtil.isEmpty(itemStack)) {
             return 200; // an empty bucket should burn as long as a wooden tool
         }
-        return super.getBucketBurnTime(itemStack, recipeType);
+        return super.getBucketBurnTime(itemStack, recipeType, fuelValues);
     }
 
 }
