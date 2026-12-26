@@ -172,7 +172,7 @@ are affected by a known issue (see below).
 | Feature | Test(s) |
 |---|---|
 | Defaults, also while the config is not loaded (NeoForge) | `config/default_values`, `config/default_values_while_not_loaded` |
-| Values outside the documented ranges are limited | `config/values_are_limited`, `config/huge_values_are_limited` (KI-1) |
+| Values outside the documented ranges are limited | `config/values_are_limited`, `config/huge_values_are_limited` |
 | The config screen tooltips (Fabric) show the real defaults and ranges | `config/tooltips_show_defaults_and_ranges` |
 | Names are translated in every shipped language, the name contains the content | `resources/names_are_translated`, `resources/english_names` |
 | The tags have translated names | `resources/tag_names_are_translated` |
@@ -195,7 +195,6 @@ These bugs were found by the tests and are not fixed yet. Their tests are marked
 
 | Id | Loader | Bug | Cause |
 |---|---|---|---|
-| KI-1 | Fabric | Config numbers that do not fit into an integer are not limited to the maximum, but cut off (4294967296 becomes 0, so every fluid breaks the bucket) | `FabricConfigHelper` casts the `long` to `int` before `Math.clamp` |
 | KI-2 | all | The creative tab lists a milk bucket although milking is disabled | Bug of BucketLib ([#92](https://github.com/cech12/BucketLib/issues/92)), fixed there after 26.3-5.3.0.1. The marker can be removed with the next BucketLib update |
 
 ## Code coverage
@@ -205,7 +204,7 @@ Every `runGameTestServer` run measures the coverage of the mod classes with JaCo
 
 | Loader | Lines | Instructions | Branches |
 |---|---|---|---|
-| Fabric | 95.2% | 96.0% | 50.0% |
+| Fabric | 95.2% | 95.8% | 50.0% |
 | NeoForge | 96.8% | 96.5% | 50.0% |
 
 Not measured: the client classes (`compat`: ModMenu). The rest cannot be reached in a game test: the production
