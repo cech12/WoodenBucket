@@ -3,8 +3,6 @@ package de.cech12.woodenbucket.gametest.tests;
 import de.cech12.woodenbucket.gametest.BucketUtils;
 import de.cech12.woodenbucket.gametest.WoodenBucketGameTests;
 import de.cech12.woodenbucket.gametest.Config;
-import de.cech12.woodenbucket.gametest.KnownIssues;
-import de.cech12.woodenbucket.gametest.Platforms;
 import de.cech12.woodenbucket.gametest.TestUtils;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityTypes;
@@ -79,8 +77,7 @@ public final class ItemTests {
                 Collection<ItemStack> tab = TestUtils.rebuildCreativeTab(helper, TOOLS_TAB);
                 helper.assertTrue(contains(tab, BucketUtils.withFluid(Fluids.WATER)), "the water bucket is missing");
                 helper.assertFalse(contains(tab, salmon), "the salmon bucket is listed although fish obtaining is disabled");
-                KnownIssues.check(helper, "KI-2: BucketLib lists milk buckets although milking is disabled (cech12/BucketLib#92)", Platforms.ALL, () ->
-                        helper.assertFalse(contains(tab, milk), "the milk bucket is listed although milking is disabled"));
+                helper.assertFalse(contains(tab, milk), "the milk bucket is listed although milking is disabled");
             });
         } finally {
             TestUtils.rebuildCreativeTab(helper, TOOLS_TAB);

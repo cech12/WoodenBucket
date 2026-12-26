@@ -5,9 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 ### Changed
-- BucketLib 26.2-5.2.0.2 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
+- BucketLib 26.2-5.2.0.3 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
 
 ### Fixed
+- creative tab listed a milk bucket although milking is disabled, this is fixed by the required BucketLib version
 - empty wooden buckets could not be used as furnace fuel with BucketLib 26.2-5.2.0.2
 - config numbers that do not fit into an integer were cut off instead of limited to the maximum (Fabric/Quilt) #53
 
